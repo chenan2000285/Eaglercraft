@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>网页版我的世界（中文）</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 30%,#2b4a2b,#0d1a0d 70%);color:#eee;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;gap:16px;padding:24px;text-align:center}
+h1{font-size:clamp(22px,6vw,32px);letter-spacing:.05em;color:#8fe38f;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+p{color:#9aa79a;font-size:14px;line-height:1.7;max-width:340px}
+.btn{display:block;width:min(340px,88vw);padding:15px;border-radius:12px;background:#3a7d3a;color:#fff;text-decoration:none;font-size:17px;font-weight:600;box-shadow:0 4px 0 #255025;transition:.15s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #255025}
+.btn.alt{background:#5a4a2a;box-shadow:0 4px 0 #3a2f1a}
+#tip{font-size:12px;color:#6b7a6b}
+.spin{width:26px;height:26px;border:3px solid #2f4a2f;border-top-color:#8fe38f;border-radius:50%;animation:r .8s linear infinite;display:none}
+@keyframes r{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<h1>我的世界 · 网页版</h1>
+<p>已自动使用简体中文，点下面按钮直接玩。</p>
+<div class="spin" id="spin"></div>
+<a class="btn" id="b18" href="1.8.html">进入 1.8.8</a>
+<a class="btn alt" id="b12" href="1.12.html">进入 1.12.2</a>
+<p id="tip">首次进入会花 1~2 秒准备中文环境。</p>
+<script>
+const $=id=>document.getElementById(id);
+async function ready(){
+  try{
+    const reg=await navigator.serviceWorker.register('sw.js',{scope:'./'});
+    const w=reg.installing||reg.waiting;
+    if(w&&w.state!=='activated')await new Promise(r=>{w.addEventListener('statechange',()=>{if(w.state==='activated')r()})});
+  }catch(e){console.warn('SW',e)}
+}
+function go(href){return async e=>{e.preventDefault();$('spin').style.display='block';await ready();location.href=href;}}
+$('b18').addEventListener('click',go('1.8.html'));
+$('b12').addEventListener('click',go('1.12.html'));
+</script>
+</body>
+</html>
